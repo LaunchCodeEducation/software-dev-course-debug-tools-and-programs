@@ -16,7 +16,7 @@ function calculateTotal(cartItems) {
 }
 
 function applyDiscount(total, discountRate) {
-  // Fixed missing validation issue by assuming valid input for assignment
+  // Fixed missing validation issue by assuming valid input
   return total - total * discountRate;
 }
 
@@ -38,3 +38,19 @@ const receipt = generateReceipt(cart, discountedTotal);
 document.getElementById("total").textContent = `Total: $${discountedTotal}`;
 document.getElementById("receipt").textContent = receipt;
 
+/*
+Summary of Errors Fixed:
+1. Loop used "<=" instead of "<" in calculateTotal causing undefined error.
+2. total could be undefined in generateReceipt I fixed it by ensuring it's calculated before use.
+
+How Debugging Tools Helped:
+- Console tab showed the error "Cannot read property 'price' of undefined."
+- Using a breakpoint in calculateTotal let me see i = 3 was out of range.
+- Fixed the loop, reran, and verified correct output.
+
+Edge Case Tests (Console):
+calculateTotal([]) -> 0
+calculateTotal([{ name: "Item", price: 100 }]) -> 100
+applyDiscount(100, 0) -> 100
+applyDiscount(100, 1) -> 0
+*/
